@@ -1,10 +1,7 @@
-import { motion, useReducedMotion } from 'motion/react';
 import { Award, Quote } from 'lucide-react';
 import { PANDAL_HIGHLIGHTS, TESTIMONIALS } from '../data/creations';
 
 export default function PandalLegacy() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section id="pandal-legacy" className="section section-muted">
       <div className="container">
@@ -20,15 +17,8 @@ export default function PandalLegacy() {
         </div>
 
         <div className="pandal-grid">
-          {PANDAL_HIGHLIGHTS.map((item, idx) => (
-            <motion.div
-              key={item.name}
-              className="pandal-card"
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.23, 1, 0.32, 1] }}
-            >
+          {PANDAL_HIGHLIGHTS.map((item) => (
+            <div key={item.name} className="pandal-card">
               <div
                 style={{
                   display: 'inline-flex',
@@ -58,7 +48,7 @@ export default function PandalLegacy() {
               <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
                 {item.detail}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
 

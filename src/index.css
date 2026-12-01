@@ -42,6 +42,9 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
 }
 
 body {
@@ -54,6 +57,16 @@ body {
   transition: background-color 260ms ease, color 260ms ease;
 }
 
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -64,6 +77,29 @@ input,
 select,
 textarea {
   font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+  caret-color: var(--accent);
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+button,
+[role='button'],
+.studio-chip,
+.filter-pill,
+.velvet-swatch {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 a {
@@ -180,9 +216,10 @@ a {
   position: sticky;
   top: 0;
   z-index: 60;
+  padding-top: env(safe-area-inset-top);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+  background-color: color-mix(in srgb, var(--bg) 84%, transparent);
   border-bottom: 1px solid var(--border);
   transition: background-color 240ms ease, border-color 240ms ease;
 }
@@ -191,19 +228,21 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 4.5rem;
+  gap: 0.75rem;
+  min-height: 4.25rem;
 }
 
 .brand-lockup {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
 .brand-emblem {
   width: 2.35rem;
   height: 2.35rem;
+  flex-shrink: 0;
   border-radius: 999px;
   background: radial-gradient(circle at 30% 30%, var(--accent), var(--structure));
   color: var(--structure-contrast);
@@ -218,11 +257,12 @@ a {
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.1rem, 2.8vw, 1.35rem);
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.05;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .brand-sub {
@@ -230,6 +270,45 @@ a {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .brand-sub {
+    display: none;
+  }
+  .nav-whatsapp-btn {
+    display: none;
+  }
+  .brand-emblem {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+  .brand-name {
+    font-size: 0.95rem;
+    letter-spacing: 0.025em;
+  }
+  .nav-actions {
+    gap: 0.4rem;
+  }
+  .theme-trigger {
+    padding: 0.42rem 0.65rem;
+    min-width: 42px;
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-name {
+    font-size: 0.86rem;
+    letter-spacing: 0.015em;
+  }
+  .hero-ctas .btn-tactile {
+    font-size: 0.81rem;
+    padding: 0.72rem 0.75rem;
+    white-space: nowrap;
+  }
 }
 
 .nav-links {
@@ -278,7 +357,10 @@ a {
 .theme-trigger {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
@@ -315,7 +397,7 @@ a {
   position: absolute;
   top: calc(100% + 0.65rem);
   right: 0;
-  width: 295px;
+  width: min(295px, calc(100vw - 1.5rem));
   padding: 0.75rem;
   border-radius: 1.1rem;
   background: var(--surface-elevated);
@@ -327,6 +409,7 @@ a {
 
 .theme-option {
   width: 100%;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -359,7 +442,7 @@ a {
 /* Vengence UI inspired Hero: Animated Light Rays + Fluted Glass + Interactive Stack */
 .hero-section {
   position: relative;
-  padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(3.5rem, 6vw, 5.5rem);
+  padding: clamp(1.75rem, 4.5vw, 5rem) 0 clamp(2.5rem, 5vw, 5rem);
   overflow: hidden;
 }
 
@@ -501,22 +584,45 @@ a {
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-bottom: 2.25rem;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 560px) {
+  .hero-ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+  .hero-ctas > :first-child {
+    grid-column: 1 / -1;
+  }
+  .hero-ctas .btn-tactile {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.78rem 1rem;
+    font-size: 0.88rem;
+  }
 }
 
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  padding-top: 1.5rem;
+  gap: 0.85rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--border);
 }
 
 @media (max-width: 520px) {
   .hero-metrics {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.5rem;
+  }
+  .metric-value {
+    font-size: 1.3rem;
+  }
+  .metric-label {
+    font-size: 0.72rem;
+    line-height: 1.3;
   }
 }
 
@@ -547,6 +653,13 @@ a {
   position: relative;
   width: min(100%, 390px);
   aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 640px) {
+  .hero-card-stage {
+    width: min(100%, 300px);
+    aspect-ratio: 4 / 4.8;
+  }
 }
 
 .hero-stack-card {
@@ -701,7 +814,7 @@ a {
 
 /* Section shared layout */
 .section {
-  padding: clamp(3.75rem, 7vw, 6rem) 0;
+  padding: clamp(2.75rem, 6vw, 5.75rem) 0;
 }
 
 .section-muted {
@@ -714,8 +827,8 @@ a {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: 2.5rem;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .section-kicker {
@@ -748,11 +861,14 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .filter-pill {
   position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
@@ -760,8 +876,31 @@ a {
   padding: 0.55rem 1.15rem;
   font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: color 180ms ease, transform 150ms var(--ease-out);
+}
+
+@media (max-width: 640px) {
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.35rem;
+    margin-bottom: 1.25rem;
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-pill {
+    scroll-snap-align: start;
+  }
 }
 
 .filter-pill:active {
@@ -840,6 +979,12 @@ a {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--surface-muted);
+}
+
+@media (max-width: 620px) {
+  .creation-media {
+    aspect-ratio: 1 / 1.04;
+  }
 }
 
 .creation-media img {
@@ -1000,6 +1145,9 @@ a {
 }
 
 .studio-chip {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--border-strong);
   background: var(--surface-elevated);
   color: var(--text);
@@ -1061,6 +1209,7 @@ a {
 }
 
 .velvet-swatch {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -1113,14 +1262,14 @@ a {
 
 .crest-medallion {
   position: relative;
-  width: 248px;
-  height: 248px;
+  width: min(248px, 100%);
+  aspect-ratio: 1 / 1;
   border-radius: 999px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1.35rem;
   text-align: center;
   box-shadow:
     0 20px 44px -14px rgba(0, 0, 0, 0.48),
@@ -1129,8 +1278,8 @@ a {
 }
 
 .crest-medallion.shape-chadar {
-  width: 280px;
-  height: 205px;
+  width: min(280px, 100%);
+  aspect-ratio: 14 / 10;
   border-radius: 1.15rem;
 }
 
@@ -1311,7 +1460,7 @@ a {
   gap: 1.5rem;
 }
 
-/* Modal */
+/* Modal & Mobile Bottom Sheet */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1326,8 +1475,9 @@ a {
 .modal-card {
   position: relative;
   width: min(880px, 100%);
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: 1.5rem;
   background: var(--surface-elevated);
   border: 1px solid var(--border-strong);
@@ -1336,21 +1486,33 @@ a {
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
 }
 
-@media (max-width: 760px) {
-  .modal-card {
-    grid-template-columns: 1fr;
-  }
-}
-
 .modal-media {
   position: relative;
   min-height: 360px;
-  max-height: 84vh;
+  max-height: 84dvh;
   background: #0D0A09;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .modal-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+  .modal-card {
+    grid-template-columns: 1fr;
+    max-height: 92dvh;
+    border-radius: 1.5rem 1.5rem 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .modal-media {
+    min-height: 240px;
+    max-height: 46dvh;
+  }
 }
 
 .modal-media img,
@@ -1435,11 +1597,11 @@ a {
 
 .modal-close {
   position: absolute;
-  top: 0.9rem;
-  right: 0.9rem;
+  top: 0.85rem;
+  right: 0.85rem;
   z-index: 10;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
@@ -1458,13 +1620,15 @@ a {
 /* Sticky Floating Concierge + Toast */
 .floating-whatsapp {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: max(1.1rem, env(safe-area-inset-right));
+  bottom: calc(1.1rem + env(safe-area-inset-bottom));
   z-index: 75;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
-  padding: 0.8rem 1.25rem;
+  padding: 0.78rem 1.2rem;
   border-radius: 999px;
   background: #1B8A4B;
   color: #FFFFFF;
@@ -1472,6 +1636,17 @@ a {
   font-size: 0.88rem;
   box-shadow: 0 16px 36px -10px rgba(27, 138, 75, 0.55);
   transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
+}
+
+@media (max-width: 640px) {
+  .floating-whatsapp {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+  }
+  .floating-whatsapp-label {
+    display: none;
+  }
 }
 
 .floating-whatsapp:active {
@@ -1487,8 +1662,11 @@ a {
 .toast-pill {
   position: fixed;
   left: 50%;
-  bottom: 1.5rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
   transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
   z-index: 120;
   padding: 0.72rem 1.2rem;
   border-radius: 999px;
@@ -1501,7 +1679,7 @@ a {
 
 /* Footer */
 .site-footer {
-  padding: 3.5rem 0 5rem;
+  padding: 3rem 0 calc(5rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   background: var(--bg);
 }

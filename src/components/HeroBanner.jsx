@@ -122,10 +122,10 @@ export default function HeroBanner({ onInspectCreation }) {
                 if (offset > 2) return null;
 
                 const isFront = offset === 0;
-                const rotate = reduceMotion ? 0 : offset === 0 ? 0 : offset === 1 ? 4.5 : -4;
-                const translateX = reduceMotion ? 0 : offset * 14;
-                const translateY = reduceMotion ? 0 : offset * 10;
-                const scale = 1 - offset * 0.055;
+                const rotate = reduceMotion ? 0 : offset === 0 ? 0 : offset === 1 ? 3 : -2.5;
+                const translateX = reduceMotion ? 0 : offset * 8;
+                const translateY = reduceMotion ? 0 : offset * 8;
+                const scale = 1 - offset * 0.05;
 
                 return (
                   <motion.div

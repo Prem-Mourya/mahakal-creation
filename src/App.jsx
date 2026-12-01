@@ -38,6 +38,10 @@ export default function App() {
     Object.entries(activeTheme.vars).forEach(([key, value]) => {
       root.style.setProperty(key, value);
     });
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    metas.forEach((meta) => {
+      meta.setAttribute('content', activeTheme.vars['--bg']);
+    });
   }, [activeTheme]);
 
   const showToast = useCallback((message) => {
@@ -98,7 +102,7 @@ export default function App() {
       <ContactFooter />
 
       <AnimatePresence>
-        {showFloatingCta && (
+        {showFloatingCta && !selectedCreation && (
           <motion.a
             href={buildWhatsAppUrl(
               'Namaste Mahakal Creations! I would like to place a custom handmade order.'
@@ -112,8 +116,8 @@ export default function App() {
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
           >
-            <MessageCircle size={18} />
-            <span>WhatsApp Order</span>
+            <MessageCircle size={22} />
+            <span className="floating-whatsapp-label">WhatsApp Order</span>
           </motion.a>
         )}
       </AnimatePresence>

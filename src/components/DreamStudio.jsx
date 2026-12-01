@@ -151,7 +151,7 @@ export default function DreamStudio({ presetCreation, onShowToast }) {
             </div>
 
             <div className="field-group">
-              <div className="field-label">
+              <div className="field-label" style={{ flexWrap: 'wrap', gap: '0.35rem' }}>
                 <span>3. Custom Name / Hindi Blessing</span>
                 <span style={{ fontSize: '0.72rem', fontWeight: 500, textTransform: 'none' }}>
                   Hindi or English
@@ -159,6 +159,7 @@ export default function DreamStudio({ presetCreation, onShowToast }) {
               </div>
               <input
                 type="text"
+                enterKeyHint="done"
                 className="studio-input hindi"
                 value={customText}
                 maxLength={42}

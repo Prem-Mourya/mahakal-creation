@@ -140,7 +140,7 @@ export default function Navbar({ themes, activeTheme, onSelectTheme }) {
             href={whatsappQuickUrl}
             target="_blank"
             rel="noreferrer"
-            className="btn-tactile btn-primary"
+            className="btn-tactile btn-primary nav-whatsapp-btn"
             style={{ padding: '0.58rem 1.05rem', fontSize: '0.84rem' }}
           >
             <MessageCircle size={15} />
@@ -171,18 +171,35 @@ export default function Navbar({ themes, activeTheme, onSelectTheme }) {
               padding: '0.85rem 1.25rem 1.15rem',
             }}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   className="nav-link"
-                  style={{ fontSize: '0.98rem', padding: '0.25rem 0' }}
+                  style={{
+                    fontSize: '1rem',
+                    padding: '0.65rem 0.25rem',
+                    minHeight: '44px',
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
                 </a>
               ))}
+              <a
+                href={whatsappQuickUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-tactile btn-whatsapp"
+                style={{ marginTop: '0.45rem', minHeight: '46px' }}
+                onClick={() => setMobileOpen(false)}
+              >
+                <MessageCircle size={16} />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </motion.div>
         )}

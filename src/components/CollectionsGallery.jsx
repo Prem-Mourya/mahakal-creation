@@ -39,6 +39,15 @@ export default function CollectionsGallery({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedCreation, onSelectCreation]);
 
+  useEffect(() => {
+    if (!selectedCreation) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedCreation]);
+
   function handleOpenCreation(item) {
     setIsPlaying(true);
     onSelectCreation(item);
@@ -98,18 +107,16 @@ export default function CollectionsGallery({
 
         <motion.div layout className="creations-grid">
           <AnimatePresence mode="popLayout">
-            {filtered.map((item, idx) => (
+            {filtered.map((item) => (
               <motion.article
                 key={item.id}
                 layout
                 className="creation-card"
-                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={false}
+                animate={{ opacity: 1, scale: 1 }}
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-                viewport={{ once: true, amount: 0.08 }}
                 transition={{
-                  duration: 0.34,
-                  delay: Math.min(idx * 0.04, 0.2),
+                  duration: 0.24,
                   ease: [0.23, 1, 0.32, 1],
                 }}
                 onClick={() => handleOpenCreation(item)}
